@@ -240,6 +240,12 @@ async function downloadTrack(input, destPath) {
 
   if (!streamData.url) throw new Error('SoundCloud did not return a stream URL');
 
+  // HLS streams are segmented playlists — yt-dlp handles reassembly, direct download gives m3u8 text
+  if (info._isHls) {
+    await downloadViaYtDlp(input.trim(), destPath);
+    return info;
+  }
+
   await download(streamData.url, destPath);
   return info;
 }

@@ -10,12 +10,25 @@ const BINARY_PATH = path.join(BINARY_DIR, process.platform === 'win32' ? 'yt-dlp
 
 let _ready = false;
 
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
 async function ensureYtDlp() {
   if (_ready) return;
 
-  if (!fs.existsSync(BINARY_PATH)) {
+  let needsDownload = !fs.existsSync(BINARY_PATH);
+
+  if (!needsDownload) {
+    const stat = fs.statSync(BINARY_PATH);
+    const age = Date.now() - stat.mtimeMs;
+    if (age > SEVEN_DAYS_MS) {
+      console.log('  yt-dlp binary is older than 7 days, updating...');
+      needsDownload = true;
+    }
+  }
+
+  if (needsDownload) {
     fs.mkdirSync(BINARY_DIR, { recursive: true });
-    console.log('  Downloading yt-dlp binary (first run only)...');
+    console.log('  Downloading latest yt-dlp binary...');
     await YTDlpWrap.downloadFromGithub(BINARY_PATH);
     console.log('  yt-dlp ready.');
   }
