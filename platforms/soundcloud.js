@@ -32,12 +32,17 @@ async function downloadViaYtDlp(url, destPath) {
   // Try formats in order of preference:
   // 1. 'download' = SoundCloud's original file endpoint (WAV/FLAC if uploader enabled downloads)
   // 2. 'bestaudio' = highest quality stream (usually 128kbps MP3)
+  // Always extract to MP3 so the output is a valid audio file FL Studio / DAWs can open.
+  // Without --extract-audio, yt-dlp may rename an opus/ogg container to .mp3 which Discord
+  // plays fine but DAWs reject.
+  const EXTRACT = ['--extract-audio', '--audio-format', 'mp3', '--audio-quality', '0'];
+
   const formatAttempts = [
-    ...(hasCookies ? [['--format', 'download', '--cookies', cookiesPath]] : []),
-    ['--format', 'download', '--cookies-from-browser', 'chrome'],
-    ['--format', 'download', '--cookies-from-browser', 'firefox'],
-    ['--format', 'download', '--cookies-from-browser', 'edge'],
-    ['--format', 'bestaudio/best'],     // final fallback: stream
+    ...(hasCookies ? [['--format', 'bestaudio', '--cookies', cookiesPath, ...EXTRACT]] : []),
+    ['--format', 'bestaudio', '--cookies-from-browser', 'chrome', ...EXTRACT],
+    ['--format', 'bestaudio', '--cookies-from-browser', 'firefox', ...EXTRACT],
+    ['--format', 'bestaudio', '--cookies-from-browser', 'edge', ...EXTRACT],
+    ['--format', 'bestaudio/best', ...EXTRACT],   // final fallback
   ];
 
   let success = false;
@@ -65,16 +70,10 @@ async function downloadViaYtDlp(url, destPath) {
 
   if (!success) throw new Error('All download attempts failed for this SoundCloud track');
 
-  // Rename to destPath regardless of extension yt-dlp chose
+  // --extract-audio --audio-format mp3 always produces .mp3
   if (!fs.existsSync(destPath)) {
-    const exts = ['wav', 'flac', 'aiff', 'mp3', 'ogg', 'm4a', 'opus', 'webm'];
-    for (const ext of exts) {
-      const candidate = destNoExt + '.' + ext;
-      if (fs.existsSync(candidate)) {
-        fs.renameSync(candidate, destPath);
-        break;
-      }
-    }
+    const mp3 = destNoExt + '.mp3';
+    if (fs.existsSync(mp3)) fs.renameSync(mp3, destPath);
   }
 
   if (!fs.existsSync(destPath)) throw new Error('yt-dlp finished but output file not found');
