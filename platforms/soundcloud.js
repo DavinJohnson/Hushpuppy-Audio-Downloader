@@ -3,26 +3,32 @@
 const { get, download } = require('../lib');
 const path = require('path');
 const fs = require('fs');
+const { execFile } = require('child_process');
 const YTDlpWrap = require('yt-dlp-wrap').default;
 
 const BINARY_DIR = path.join(__dirname, '..', '.bin');
 const BINARY_PATH = path.join(BINARY_DIR, process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
 
-let _ytdlp = null;
-async function getYtDlp() {
-  if (_ytdlp) return _ytdlp;
+async function ensureBinary() {
   if (!fs.existsSync(BINARY_PATH)) {
     fs.mkdirSync(BINARY_DIR, { recursive: true });
     console.log('  Downloading yt-dlp binary (first run only)...');
     await YTDlpWrap.downloadFromGithub(BINARY_PATH);
     console.log('  yt-dlp ready.');
   }
-  _ytdlp = new YTDlpWrap(BINARY_PATH);
-  return _ytdlp;
+}
+
+function ytdlpExec(args, opts = {}) {
+  return new Promise((resolve, reject) => {
+    execFile(BINARY_PATH, args, { maxBuffer: 10 * 1024 * 1024, ...opts }, (err, stdout, stderr) => {
+      if (err) return reject(new Error(stderr || err.message));
+      resolve(stdout);
+    });
+  });
 }
 
 async function downloadViaYtDlp(url, destPath) {
-  const ytdlp = await getYtDlp();
+  await ensureBinary();
   const destNoExt = destPath.replace(/\.(mp3|wav|flac|m4a|aiff|ogg)$/i, '');
 
   // Look for a cookies file saved at the project root
@@ -48,19 +54,14 @@ async function downloadViaYtDlp(url, destPath) {
   let success = false;
   for (const extraArgs of formatAttempts) {
     try {
-      await new Promise((resolve, reject) => {
-        ytdlp.exec([
-          url,
-          ...extraArgs,
-          '--no-playlist',
-          '--output', destNoExt + '.%(ext)s',
-          '--quiet',
-          '--no-warnings',
-        ])
-          .on('ytDlpEvent', () => {})
-          .on('error', reject)
-          .on('close', resolve);
-      });
+      await ytdlpExec([
+        url,
+        ...extraArgs,
+        '--no-playlist',
+        '--output', destNoExt + '.%(ext)s',
+        '--quiet',
+        '--no-warnings',
+      ]);
       success = true;
       break;
     } catch {

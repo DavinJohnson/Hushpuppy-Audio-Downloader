@@ -29,8 +29,17 @@ async function ensureYtDlp() {
   if (needsDownload) {
     fs.mkdirSync(BINARY_DIR, { recursive: true });
     console.log('  Downloading latest yt-dlp binary...');
-    await YTDlpWrap.downloadFromGithub(BINARY_PATH);
-    console.log('  yt-dlp ready.');
+    try {
+      await YTDlpWrap.downloadFromGithub(BINARY_PATH);
+      console.log('  yt-dlp ready.');
+    } catch (err) {
+      if (fs.existsSync(BINARY_PATH)) {
+        // Binary exists but update failed (e.g. file locked on Windows) — use existing
+        console.warn('  yt-dlp update skipped (binary in use):', err.message);
+      } else {
+        throw err;
+      }
+    }
   }
 
   _ready = true;
