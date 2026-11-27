@@ -103,11 +103,15 @@ async function handleDownload(input, replyFn) {
   try {
     if (fileSize > DISCORD_MAX_BYTES) {
       const sizeMB = (fileSize / 1024 / 1024).toFixed(1);
-      await replyFn({ content: `📤 ${displayName} is **${sizeMB} MB** — uploading to Litterbox...` });
-      const link = await uploadToLitterbox(tempPath);
-      await replyFn({
-        content: `✅ ${displayName}\n📥 **Download (link expires in 72h):** ${link}`,
-      });
+      await replyFn({ content: `📤 ${displayName} is **${sizeMB} MB** — uploading to file host...` });
+      try {
+        const link = await uploadToLitterbox(tempPath);
+        await replyFn({
+          content: `✅ ${displayName}\n📥 **Download:** ${link}`,
+        });
+      } catch (uploadErr) {
+        await replyFn({ content: `❌ Upload failed: ${uploadErr.message.slice(0, 500)}` });
+      }
     } else {
       const attachment = new AttachmentBuilder(tempPath, { name: filename });
       await replyFn({ content: `✅ ${displayName}`, files: [attachment] });
@@ -197,10 +201,10 @@ async function handleStems(url, stem, replyFn) {
       const filename = `${baseLabel} [${stemName}].wav`;
       if (fileSize > DISCORD_MAX_BYTES) {
         const sizeMB = (fileSize / 1024 / 1024).toFixed(1);
-        await replyFn({ content: `📤 **[${stemName}]** is **${sizeMB} MB** — uploading to Litterbox...` });
+        await replyFn({ content: `📤 **[${stemName}]** is **${sizeMB} MB** — uploading to file host...` });
         const link = await uploadToLitterbox(stemPath);
         await replyFn({
-          content: `✅ ${displayName} — **${stemName}** stem\n📥 **Download (link expires in 72h):** ${link}`,
+          content: `✅ ${displayName} — **${stemName}** stem\n📥 **Download:** ${link}`,
         });
       } else {
         const attachment = new AttachmentBuilder(stemPath, { name: filename });
@@ -216,7 +220,7 @@ async function handleStems(url, stem, replyFn) {
         const filename = `${baseLabel} [${stemName}].wav`;
         if (fileSize > DISCORD_MAX_BYTES) {
           const sizeMB = (fileSize / 1024 / 1024).toFixed(1);
-          await replyFn({ content: `📤 **[${stemName}]** is **${sizeMB} MB** — uploading to Litterbox...` });
+          await replyFn({ content: `📤 **[${stemName}]** is **${sizeMB} MB** — uploading to file host...` });
           const link = await uploadToLitterbox(stemPath);
           links.push(`**${stemName}:** ${link}`);
         } else {
