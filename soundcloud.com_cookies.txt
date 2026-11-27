@@ -1,0 +1,47 @@
+# Netscape HTTP Cookie File
+# https://curl.haxx.se/rfc/cookie_spec.html
+# This is a generated file! Do not edit.
+
+.soundcloud.com	TRUE	/	FALSE	1810162878	sc_tracking_anonymous_id	%22c7656010-0852-46c7-b551-705c0453684d%22
+.soundcloud.com	TRUE	/	FALSE	1813186757	sc_theme	dark
+soundcloud.com	FALSE	/	FALSE	1781218757	cw-test-00000000_htlbid-tude_0_100	tude
+.soundcloud.com	TRUE	/	TRUE	1812322757	__gads	ID=87af3b97fc3d8b8d:T=1778626757:RT=1778626757:S=ALNI_MYmmM133crUvG6O6ZIlKGvHiiREjQ
+.soundcloud.com	TRUE	/	TRUE	1812322757	__gpi	UID=00001381e548f681:T=1778626757:RT=1778626757:S=ALNI_MZwCveH_AzOSJIECHcCf2le-ncL4g
+.soundcloud.com	TRUE	/	TRUE	1794178757	__eoi	ID=dc21312d669a68a7:T=1778626757:RT=1778626757:S=AA-Afjby3z7QTSsfjUqZ5yyZIKSM
+soundcloud.com	FALSE	/	FALSE	1781218757	cw-test-20250908_bcss_50_50	test
+soundcloud.com	FALSE	/	FALSE	1781218757	cw-test-20251027_triplelift-test_10_90	no-triplelift
+soundcloud.com	FALSE	/	FALSE	1781218757	cw-test-20250425_refresh-viewable-test_30_70	test
+.soundcloud.com	TRUE	/	FALSE	1813186768	sc_anonymous_id	299815-401471-441678-234585
+.soundcloud.com	TRUE	/	FALSE	0	cookie_consent	1
+.soundcloud.com	TRUE	/	TRUE	1778713157	rubicon_last_sync	synced
+.soundcloud.com	TRUE	/	FALSE	1778713157	panoramaId_expiry	1778713157631
+.soundcloud.com	TRUE	/	FALSE	1801954757	_cc_id	e3cab39dc25c50a167d82902dc41a72
+.soundcloud.com	TRUE	/	FALSE	1778713169	_gid	GA1.2.1150690452.1778626758
+.soundcloud.com	TRUE	/	FALSE	1786402758	_gcl_au	1.1.874380884.1778626758
+.soundcloud.com	TRUE	/	FALSE	1812495558	__qca	P1-a43b4db9-83cb-4b64-a23e-882dccab61fd
+.soundcloud.com	TRUE	/	FALSE	1786402876	_fbp	fb.1.1778626758695.49295199973855339
+.soundcloud.com	TRUE	/	FALSE	1813186770	afUserId	223c5a52-59d5-4ec4-9f15-819e88e5b44f-p
+.soundcloud.com	TRUE	/	FALSE	1779231558	AF_SYNC	1778626758832
+.soundcloud.com	TRUE	/	TRUE	0	connect_session	1
+.soundcloud.com	TRUE	/	TRUE	0	soundcloud_session_hint	1
+soundcloud.com	FALSE	/	TRUE	1810162767	oauth_token	2-322582-722339212-FTaNr6qXbAR3f0
+.soundcloud.com	TRUE	/	FALSE	1810162877	sc_tracking_user_id	%22soundcloud%3Ausers%3A722339212%22
+.soundcloud.com	TRUE	/	FALSE	1781218768	ja	0
+.soundcloud.com	TRUE	/	TRUE	1812322876	_scor_uid	ecd2a6150ce84bfd95717a4d17a44cd6
+.soundcloud.com	TRUE	/	TRUE	1813186878	moe_c_s	1
+.soundcloud.com	TRUE	/	TRUE	1813186879	moe_uuid	6b0bfd91-1ad9-4162-847d-b73cc93e5019
+.soundcloud.com	TRUE	/	TRUE	1813186878	moe_i_m	DcXbDcAgCAXQXZigPuCKyzSImDhAvxp3b7_OS8-9qf_sSZ3SiqViUIN4S5jmVxblzFJTxTUCVbgYO5Q5RhMMeJKymlhkp3M-
+.soundcloud.com	TRUE	/	TRUE	1786402769	_rdt_uuid	1778626758633.722cf7a8-d9c2-4402-85c7-7531c68d0972
+.soundcloud.com	TRUE	/	TRUE	1810162769	OptanonConsent	isGpcEnabled=0&datestamp=Tue+May+12+2026+18%3A59%3A29+GMT-0400+(Eastern+Daylight+Time)&version=202603.1.0&browserGpcFlag=0&isIABGlobal=false&identifierType=Cookie+Unique+Id&hosts=&consentId=180b60e1-0825-43b9-9a0a-e10aae642b0c&interactionCount=1&isAnonUser=1&prevHadToken=0&landingPath=NotLandingPage&groups=BG150%3A1%2CC0004%3A1%2CC0003%3A1%2CC0002%3A1&crTime=1778626767754&AwaitingReconsent=false
+.soundcloud.com	TRUE	/	FALSE	1810162769	connectId	%7B%22puid%22%3A%224bb8cfc2f99644620bb9b91a4672ce964bcccf04c5ebd2af283e19f3730b6e3f%22%2C%22vmuid%22%3A%228yWThnhiknE_H9kmy4KN0a37XKGx7CA0A9UJWxeiLqa9jkcBvrubtnBti95ewfVS2Xv4XVOo4rSSRte6QzbSBA%22%2C%22connectid%22%3A%228yWThnhiknE_H9kmy4KN0a37XKGx7CA0A9UJWxeiLqa9jkcBvrubtnBti95ewfVS2Xv4XVOo4rSSRte6QzbSBA%22%2C%22connectId%22%3A%228yWThnhiknE_H9kmy4KN0a37XKGx7CA0A9UJWxeiLqa9jkcBvrubtnBti95ewfVS2Xv4XVOo4rSSRte6QzbSBA%22%2C%22ttl%22%3A86400000%2C%22lastSynced%22%3A1778626757974%2C%22lastUsed%22%3A1778626769355%7D
+.soundcloud.com	TRUE	/	TRUE	1813186769	_ga	GA1.1.535841950.1778626758
+.soundcloud.com	TRUE	/	TRUE	1810162769	extole_access_token	NPQN71GTQOJ580OR4SJ7NO8VOC
+.soundcloud.com	TRUE	/	FALSE	1812308369	cto_bundle	V_oeUF9hQ3Z3VlBOWEJ4a3pQJTJGM0Vxa2U5WERQM1BPY3JoSzBOOUJoJTJCRW0wVnRZdVMzSkUlMkZNR1BMdWduNkdFV3g5Wk41czJlMVJLbEJZT3dmTDJwNDJMYyUyQk5aa091RDMlMkZiaGhJVUY2MlhrOUgyZ3M3TEJGcjdGeTQzVnhyM0FzM2pXN3VlZXpvRU1NTUxPUHBGRWdwR1hGdUlRJTNEJTNE
+.soundcloud.com	TRUE	/	FALSE	1812308369	cto_bidid	DffdvV90QjdkWXBNUUtqOSUyRjE5T1dBckh3QngwbTFnd2J2UXFNUTQwc2pJb2NGMWZLVXRBcyUyRnM1N0JBU05mSHpsTVFYNzlWM3AzdjR4S1dsJTJCb0tQWGJKMUhSVTZIVEtlenBJVDA2cWNKMm5DOUEyakNDQmlTUzVjckZlU1ZFY1ZvcGhJQw
+.soundcloud.com	TRUE	/	TRUE	1813186879	moe_u_d	HY5BCoQwDAD_krOCbdMk9TOSJi0sCAur7kX8-7qehjnNnKAwn3C8_I8vzBB664WUizKZBHa1KVLJMRMG5Kk2RspJs3HJuVUhrmyBUhfSFg0GOBbdYQ7MQpGYI8p0XQNsy3u9M13XrQ3gi7q32_fP8ejzAIrSY0AarXIe0XoaVTCOycU8lehWKlw_
+.soundcloud.com	TRUE	/	FALSE	1779231666	sc_session	{%22id%22:%2228C6C6F6-2429-43FC-9D4F-D3EB82F8E6CB%22%2C%22lastBecameInactive%22:%222026-05-12T23:01:06.789Z%22}
+.soundcloud.com	TRUE	/	FALSE	1778626936	_gat_gtag_UA_2519404_44	1
+.soundcloud.com	TRUE	/	TRUE	1813186877	_ga_HXKL0JJB2D	GS2.1.s1778626758$o1$g1$t1778626876$j60$l0$h1129583534
+.soundcloud.com	TRUE	/	TRUE	1813186877	_ga_2MW685RTN1	GS2.1.s1778626767$o1$g1$t1778626876$j60$l0$h0
+.soundcloud.com	TRUE	/	TRUE	1813186878	moe_s_n	RYoxCsMwDEXvotkGWRGSyFVKEZbJUErbwdlK7h47S6bPf-_9ofsbVqgUjZUp14U4c1XNFVvJgS1IrGwSAWnE3XdYi6oJiYohy6SfixpiguYv3-d9PKfZ7t5kzFISfP3nfdDjBA
+.soundcloud.com	TRUE	/	TRUE	1810162878	datadome	xyX3~FDHNycgd5AnIm3ycvWaTs~23QKHLr2o7gbTUk~5gN3jYduk72JgIuj8S44mUTBsfUIq71TEORRiJ8CPZXeabeau76izvBSZZwi_lTQXamJDrLo8YAf9CeZp5UM_
